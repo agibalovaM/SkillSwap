@@ -1,5 +1,4 @@
-﻿import { useNavigate } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Footer } from '../../widgets/Footer';
 import { Header } from '../../widgets/Header';
 import { FilterColumn } from '../../widgets/FilterColumn/index';
@@ -29,16 +28,6 @@ export function HomePage() {
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const navigate = useNavigate();
-
-  const handleLoginClick = () => {
-    navigate('/auth');
-  };
-
-  const handleRegisterClick = () => {
-    navigate('/reg');
-  };
-
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   // Загрузка данных
@@ -60,27 +49,30 @@ export function HomePage() {
   }, []);
 
   // Поиск по пользователю
-  const searchInUser = (user: TUser, query: string) => {
-    if (!query.trim()) return true;
+  const searchInUser = useCallback(
+    (user: TUser, query: string) => {
+      if (!query.trim()) return true;
 
-    const searchLower = query.toLowerCase().trim();
+      const searchLower = query.toLowerCase().trim();
 
-    if (user.name.toLowerCase().includes(searchLower)) return true;
+      if (user.name.toLowerCase().includes(searchLower)) return true;
 
-    if (
-      user.skillsCanTeach?.some((skill) => skill.customTitle?.toLowerCase().includes(searchLower))
-    )
-      return true;
+      if (
+        user.skillsCanTeach?.some((skill) => skill.customTitle?.toLowerCase().includes(searchLower))
+      )
+        return true;
 
-    if (user.skillsWantId && user.skillsWantId.length > 0) {
-      for (const id of user.skillsWantId) {
-        const skill = skillsList.find((s) => s.id === Number(id));
-        if (skill?.title.toLowerCase().includes(searchLower)) return true;
+      if (user.skillsWantId && user.skillsWantId.length > 0) {
+        for (const id of user.skillsWantId) {
+          const skill = skillsList.find((s) => s.id === Number(id));
+          if (skill?.title.toLowerCase().includes(searchLower)) return true;
+        }
       }
-    }
 
-    return false;
-  };
+      return false;
+    },
+    [skillsList]
+  );
 
   // Флаг - применены ли фильтры
   const isFiltered =
@@ -155,7 +147,16 @@ export function HomePage() {
     });
 
     setFilteredCards(filtered);
-  }, [cards, skillsList, searchQuery, wantCanValue, genderValue, selectedSkills, selectedCities]);
+  }, [
+    cards,
+    skillsList,
+    searchInUser,
+    searchQuery,
+    wantCanValue,
+    genderValue,
+    selectedSkills,
+    selectedCities,
+  ]);
 
   // Следим за инпутом поиска в хедере
   useEffect(() => {
@@ -235,7 +236,7 @@ export function HomePage() {
 
   return (
     <div className={styles.page}>
-      <Header onLoginClick={handleLoginClick} onRegisterClick={handleRegisterClick} />
+      <Header />
       <main className={styles.main}>
         <aside className={styles.filtersSlot}>
           <div className={styles.filtersCard}>

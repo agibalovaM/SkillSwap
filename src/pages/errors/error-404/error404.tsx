@@ -4,16 +4,9 @@ import { Header } from '../../../widgets/Header';
 import s from '../error.module.css';
 
 export const Error404 = () => {
-  const handleLoginClick = () => {
-    console.log('Login clicked');
-  };
-
-  const handleRegisterClick = () => {
-    console.log('Register clicked');
-  };
   return (
     <>
-      <Header onLoginClick={handleLoginClick} onRegisterClick={handleRegisterClick} />
+      <Header />
       <div className={s.error}>
         <img src="public\images\decor\error-404.svg" alt="ошибка 404" className={s.img404} />
         <div className={s.errorInfoContiner}>
