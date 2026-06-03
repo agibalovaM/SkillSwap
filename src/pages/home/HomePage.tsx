@@ -1,5 +1,4 @@
-﻿import { useNavigate } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { Footer } from '../../widgets/Footer';
 import { Header } from '../../widgets/Header';
 import { FilterColumn } from '../../widgets/FilterColumn/index';
@@ -28,16 +27,6 @@ export function HomePage() {
   const [selectedCities, setSelectedCities] = useState<number[]>([]);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-
-  const navigate = useNavigate();
-
-  const handleLoginClick = () => {
-    navigate('/auth');
-  };
-
-  const handleRegisterClick = () => {
-    navigate('/reg');
-  };
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -235,7 +224,7 @@ export function HomePage() {
 
   return (
     <div className={styles.page}>
-      <Header onLoginClick={handleLoginClick} onRegisterClick={handleRegisterClick} />
+      <Header />
       <main className={styles.main}>
         <aside className={styles.filtersSlot}>
           <div className={styles.filtersCard}>

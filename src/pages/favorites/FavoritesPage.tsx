@@ -16,13 +16,6 @@ export const FavoritesPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const favoritesIds = useSelector((state: RootState) => state.favorites.favorites);
 
-  const handleLoginClick = () => {
-    navigate('/auth');
-  };
-  const handleRegisterClick = () => {
-    navigate('/reg');
-  };
-
   // Редирект на логин, если не авторизован
   useEffect(() => {
     if (!isAuthenticated && !isLoading) {
@@ -49,7 +42,7 @@ export const FavoritesPage = () => {
   if (!isAuthenticated && isLoading) {
     return (
       <div className={styles.page}>
-        <Header onLoginClick={handleLoginClick} onRegisterClick={handleRegisterClick} />
+        <Header />
         <main className={styles.main}>
           <div className={styles.loading}>Загрузка...</div>
         </main>
@@ -62,7 +55,7 @@ export const FavoritesPage = () => {
 
   return (
     <div className={styles.page}>
-      <Header onLoginClick={handleLoginClick} onRegisterClick={handleRegisterClick} />
+      <Header />
       <main className={styles.main}>
         <div className={styles.container}>
           <h1 className={styles.title}>Избранное</h1>
