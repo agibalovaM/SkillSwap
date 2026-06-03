@@ -35,7 +35,7 @@ export const ProfilePage = () => {
     try {
       dispatch(updateUser({ name, about }));
       setMessage('Данные успешно обновлены');
-    } catch (error) {
+    } catch {
       setMessage('Ошибка при обновлении');
     } finally {
       setIsSaving(false);

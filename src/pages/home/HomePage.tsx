@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Footer } from '../../widgets/Footer';
 import { Header } from '../../widgets/Header';
 import { FilterColumn } from '../../widgets/FilterColumn/index';
@@ -49,27 +49,30 @@ export function HomePage() {
   }, []);
 
   // Поиск по пользователю
-  const searchInUser = (user: TUser, query: string) => {
-    if (!query.trim()) return true;
+  const searchInUser = useCallback(
+    (user: TUser, query: string) => {
+      if (!query.trim()) return true;
 
-    const searchLower = query.toLowerCase().trim();
+      const searchLower = query.toLowerCase().trim();
 
-    if (user.name.toLowerCase().includes(searchLower)) return true;
+      if (user.name.toLowerCase().includes(searchLower)) return true;
 
-    if (
-      user.skillsCanTeach?.some((skill) => skill.customTitle?.toLowerCase().includes(searchLower))
-    )
-      return true;
+      if (
+        user.skillsCanTeach?.some((skill) => skill.customTitle?.toLowerCase().includes(searchLower))
+      )
+        return true;
 
-    if (user.skillsWantId && user.skillsWantId.length > 0) {
-      for (const id of user.skillsWantId) {
-        const skill = skillsList.find((s) => s.id === Number(id));
-        if (skill?.title.toLowerCase().includes(searchLower)) return true;
+      if (user.skillsWantId && user.skillsWantId.length > 0) {
+        for (const id of user.skillsWantId) {
+          const skill = skillsList.find((s) => s.id === Number(id));
+          if (skill?.title.toLowerCase().includes(searchLower)) return true;
+        }
       }
-    }
 
-    return false;
-  };
+      return false;
+    },
+    [skillsList]
+  );
 
   // Флаг - применены ли фильтры
   const isFiltered =
@@ -144,7 +147,16 @@ export function HomePage() {
     });
 
     setFilteredCards(filtered);
-  }, [cards, skillsList, searchQuery, wantCanValue, genderValue, selectedSkills, selectedCities]);
+  }, [
+    cards,
+    skillsList,
+    searchInUser,
+    searchQuery,
+    wantCanValue,
+    genderValue,
+    selectedSkills,
+    selectedCities,
+  ]);
 
   // Следим за инпутом поиска в хедере
   useEffect(() => {
