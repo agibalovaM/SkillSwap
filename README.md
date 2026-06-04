@@ -60,7 +60,7 @@ The project includes a Storybook configuration for developing and testing reusab
 
 ## 📈 Project Status
 
-Completed educational team project.
+Completed team project.
 
 The main user scenarios are implemented on the client side using local JSON data and browser localStorage.
 
