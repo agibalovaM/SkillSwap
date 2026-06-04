@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { CheckboxOption } from '../skill-checkboxes/skill-checkboxes';
-import data from '../../../../public/db/cities.json';
+import data from '../../../db/cities.json';
 import s from './cities-checkboxes.module.css';
 
 interface CitiesCheckboxesProps {
@@ -63,9 +63,9 @@ export const CitiesCheckboxes = ({ selectedIds = [], onSelectedChange }: CitiesC
           <button className={s.toggleButton} onClick={() => setIsExpanded(!isExpanded)}>
             {isExpanded ? 'Свернуть' : `Все города `}
             {isExpanded ? (
-              <img src="public/icons/chevron-up.svg" className={s.iconChevron} />
+              <img src="/icons/chevron-up.svg" className={s.iconChevron} />
             ) : (
-              <img src="public/icons/chevron-down.svg" className={s.iconChevron} />
+              <img src="/icons/chevron-down.svg" className={s.iconChevron} />
             )}
           </button>
         </>
