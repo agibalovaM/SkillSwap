@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'default', onCloseClic
 
               <IconButton
                 onClick={handleChevronClick}
-                src="../public/icons/chevron-down.svg"
+                src="/icons/chevron-down.svg"
                 className={isChevronActive ? styles.rotated : ''}
               />
             </nav>
@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'default', onCloseClic
             <div className={styles.iconMoon}>
               <IconButton
                 onClick={handleMoonClick}
-                src="../public/icons/moon.svg"
+                src="/icons/moon.svg"
                 className={isMoonActive ? styles.active : ''}
               />
             </div>

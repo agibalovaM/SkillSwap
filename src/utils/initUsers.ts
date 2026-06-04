@@ -1,4 +1,4 @@
-import usersData from '../../public/db/users.json';
+import usersData from '../db/users.json';
 
 const USERS_STORAGE_KEY = 'users';
 
